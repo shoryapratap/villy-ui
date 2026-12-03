@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:; script-src 'self';" />
+  <title>Lumina Notch</title>
+  <link rel="stylesheet" href="notch.css" />
+</head>
+<body>
+  <div class="notch-stage" id="notch-stage">
+    <div class="ear ear-left" id="ear-left">
+      <div class="ear-glass"></div>
+      <svg class="ear-svg" viewBox="0 0 22 22" preserveAspectRatio="none">
+        <path class="ear-stroke" d="M0,0.75 C12.15,0.75 22.75,9.85 22.75,22" fill="none" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div class="notch-body" id="notch-body">
+      <!-- COMPACT ROW -->
+      <div class="compact-row" id="compact-row">
+        <div class="compact-idle" id="compact-idle">
+          <div class="compact-slot slot-left" id="slot-left"></div>
+          <div class="compact-slot slot-right" id="slot-right"></div>
+        </div>
+
+        <div class="compact-music" id="compact-music" style="display:none">
+          <div class="disc-wrap spinning" id="compact-disc">
+            <img class="disc-art" id="compact-disc-img" alt="" />
+            <div class="disc-fallback"></div>
+            <div class="disc-hole"></div>
+          </div>
+          <div class="compact-track" id="compact-track">Now Playing</div>
+          <div class="eq-bars playing" id="compact-eq">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="compact-toast" id="compact-toast" style="display:none">
+          <div class="toast-anim-visual" id="toast-anim-visual"></div>
+          <div class="toast-greet-box" id="toast-greet-box" style="display:none">
+            <svg class="toast-villy-face" viewBox="0 0 28 20">
+              <ellipse class="villy-cheek" cx="6.5" cy="12" rx="2.4" ry="1.3" fill="#fda4af" opacity="0.65"/>
+              <ellipse class="villy-cheek" cx="21.5" cy="12" rx="2.4" ry="1.3" fill="#fda4af" opacity="0.65"/>
+              <circle class="villy-eye" cx="9.2" cy="8.5" r="1.7" fill="currentColor"/>
+              <circle class="villy-eye" cx="18.8" cy="8.5" r="1.7" fill="currentColor"/>
+              <path d="M10.5 13c1.1 1.6 2.3 2.2 3.5 2.2s2.4-.6 3.5-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="toast-typewriter" id="toast-typewriter"></span><span class="toast-caret"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPANDED DRAWER -->
+      <div class="expanded-panel" id="expanded-panel">
+        <div class="exp-header">
+          <div class="exp-clock-pill">
+            <span class="exp-dot"></span>
+            <span class="exp-clock-mini" id="exp-time">5:59 PM</span>
+          </div>
+
+          <div class="plugin-tabs" id="plugin-tabs">
+            <button class="ptab active" data-ptab="music" title="Music">
+              <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </button>
+            <button class="ptab" data-ptab="ai" title="Villy AI">
+              <svg viewBox="0 0 28 20" class="ptab-villy-icon">
+                <ellipse cx="8.5" cy="8" rx="2.4" ry="3.6" fill="currentColor" stroke="none"/>
+                <ellipse cx="19.5" cy="8" rx="2.4" ry="3.6" fill="currentColor" stroke="none"/>
+                <path d="M11 13.4 Q14 16.2 17 13.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </button>
+            <button class="ptab" data-ptab="system" title="System Controls">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            </button>
+            <button class="ptab" data-ptab="vitals" title="System Vitals">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </button>
+          </div>
+
+          <div class="exp-actions">
+            <button class="icon-btn" id="btn-notch-collapse" title="Collapse Notch">
+              <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-notch-settings" title="Configure Notch">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-views">
+          <!-- MUSIC VIEW -->
+          <div class="pview active" id="pview-music">
+            <div class="music-card">
+              <div class="music-ambient" id="music-ambient"></div>
+              <div class="music-hero">
+                <div class="disc-stage">
+                  <div class="disc-wrap disc-lg" id="exp-disc">
+                    <img class="disc-art" id="exp-disc-img" alt="" />
+                    <div class="disc-fallback"></div>
+                    <div class="disc-grooves"></div>
+                    <div class="disc-hole"></div>
+                  </div>
+                </div>
+                <div class="music-meta">
+                  <div class="music-status-row">
+                    <span class="music-badge" id="music-status-badge">Idle</span>
+                    <div class="eq-bars" id="exp-eq">
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="music-title" id="music-title">No Media Playing</div>
+                  <div class="music-artist" id="music-artist">Play music in Spotify, browser, or any app</div>
+                </div>
+              </div>
+
+              <div class="media-bar">
+                <button class="media-btn" data-media="prev" title="Previous">
+                  <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+                </button>
+                <button class="media-btn media-play" id="btn-play-pause" data-media="playpause" title="Play / Pause">
+                  <svg class="icon-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
+                </button>
+                <button class="media-btn" data-media="next" title="Next">
+                  <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI VIEW -->
+          <div class="pview" id="pview-ai">
+            <div class="ai-shell">
+              <div class="ai-messages" id="ai-messages">
+                <div class="ai-welcome" id="ai-welcome">
+                  <div class="ai-villy-orb" title="Villy — AI Companion">
+                    <svg viewBox="0 0 28 20" fill="none">
+                      <g class="villy-eye">
+                        <ellipse cx="8.5" cy="8.2" rx="2.3" ry="3.4" fill="currentColor"/>
+                        <circle cx="7.7" cy="6.8" r="0.85" fill="#090d14" opacity="0.7"/>
+                        <circle cx="9.3" cy="9.2" r="0.45" fill="#090d14" opacity="0.45"/>
+                      </g>
+                      <g class="villy-eye">
+                        <ellipse cx="19.5" cy="8.2" rx="2.3" ry="3.4" fill="currentColor"/>
+                        <circle cx="18.7" cy="6.8" r="0.85" fill="#090d14" opacity="0.7"/>
+                        <circle cx="20.3" cy="9.2" r="0.45" fill="#090d14" opacity="0.45"/>
+                      </g>
+                      <ellipse cx="5.2" cy="12" rx="1.6" ry="0.9" fill="#fda4af" opacity="0.45"/>
+                      <ellipse cx="22.8" cy="12" rx="1.6" ry="0.9" fill="#fda4af" opacity="0.45"/>
+                      <path d="M11.4 13.3 Q14 15.8 16.6 13.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="ai-welcome-text">Ask Villy anything</div>
+                  <div class="ai-prompts">
+                    <button type="button" class="ai-chip" data-prompt="Give me 3 quick productivity tips for today.">Productivity tips</button>
+                    <button type="button" class="ai-chip" data-prompt="Explain quantum computing in 2 sentences.">Explain a topic</button>
+                    <button type="button" class="ai-chip" data-prompt="Write a short polite email declining a meeting.">Draft email</button>
+                  </div>
+                </div>
+              </div>
+              <form class="ai-form" id="ai-form">
+                <input type="text" class="ai-input" id="ai-input" placeholder="Ask Villy anything..." autocomplete="off" />
+                <button type="submit" class="ai-send" id="ai-send" title="Send">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- SYSTEM CONTROLS VIEW: Wi-Fi, Bluetooth, Hotspot, Airplane, Night Light + Vertical Bars -->
+          <div class="pview" id="pview-system">
+            <div class="sys-shell">
+              <div class="sys-grid-5">
+                <button type="button" class="sys-tile-sq" id="sys-wifi-btn" title="Toggle Wi-Fi">
+                  <div class="sys-sq-icon">
+                    <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1.3" fill="currentColor"/></svg>
+                  </div>
+                  <div class="sys-sq-meta">
+                    <span class="sys-tile-name">Wi-Fi</span>
+                    <span class="sys-state-tag" id="sys-wifi-state">...</span>
+                  </div>
+                </button>
+
+                <button type="button" class="sys-tile-sq" id="sys-bt-btn" title="Toggle Bluetooth">
+                  <div class="sys-sq-icon">
+                    <svg viewBox="0 0 24 24"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+                  </div>
+                  <div class="sys-sq-meta">
+                    <span class="sys-tile-name">Bluetooth</span>
+                    <span class="sys-state-tag" id="sys-bt-state">...</span>
+                  </div>
+                </button>
+
+                <button type="button" class="sys-tile-sq" id="sys-hotspot-btn" title="Toggle Mobile Hotspot">
+                  <div class="sys-sq-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M16.24 7.76a6 6 0 010 8.49"/><path d="M7.76 16.24a6 6 0 010-8.49"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 19.07a10 10 0 010-14.14"/></svg>
+                  </div>
+                  <div class="sys-sq-meta">
+                    <span class="sys-tile-name">Hotspot</span>
+                    <span class="sys-state-tag" id="sys-hotspot-state">...</span>
+                  </div>
+                </button>
+
+                <button type="button" class="sys-tile-sq" id="sys-airplane-btn" title="Toggle Airplane Mode">
+                  <div class="sys-sq-icon">
+                    <svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                  </div>
+                  <div class="sys-sq-meta">
+                    <span class="sys-tile-name">Airplane</span>
+                    <span class="sys-state-tag" id="sys-airplane-state">...</span>
+                  </div>
+                </button>
+
+                <button type="button" class="sys-tile-sq sys-tile-wide" id="sys-nightlight-btn" title="Toggle Night Light">
+                  <div class="sys-sq-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                  </div>
+                  <div class="sys-sq-meta">
+                    <span class="sys-tile-name">Night Light</span>
+                    <span class="sys-state-tag" id="sys-nightlight-state">...</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="sys-vbars-panel">
+                <div class="vbar-slot">
+                  <div class="vbar-card" id="vbar-volume" title="Drag vertically to adjust Volume">
+                    <div class="vbar-ticks"><span></span><span></span><span></span></div>
+                    <div class="vbar-fill" id="vbar-vol-fill" style="height: 50%"></div>
+                    <div class="vbar-overlay">
+                      <strong id="sys-vol-val">50%</strong>
+                      <div class="vbar-icon-wrap">
+                        <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="vbar-caption">Volume</span>
+                </div>
+
+                <div class="vbar-slot">
+                  <div class="vbar-card" id="vbar-brightness" title="Drag vertically to adjust Brightness">
+                    <div class="vbar-ticks"><span></span><span></span><span></span></div>
+                    <div class="vbar-fill" id="vbar-bright-fill" style="height: 100%"></div>
+                    <div class="vbar-overlay">
+                      <strong id="sys-bright-val">100%</strong>
+                      <div class="vbar-icon-wrap">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="vbar-caption">Brightness</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VITALS VIEW: Uniform 3x2 Circular Gauges -->
+          <div class="pview" id="pview-vitals">
+            <div class="vitals-grid-3x2">
+              <div class="vital-ring-card">
+                <div class="ring-box">
+                  <svg class="ring-svg" viewBox="0 0 52 52">
+                    <circle class="ring-bg" cx="26" cy="26" r="20" />
+                    <circle class="ring-fg" id="ring-cpu" cx="26" cy="26" r="20" />
+                  </svg>
+                  <div class="ring-center-icon">
+                    <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="6"/><line x1="15" y1="2" x2="15" y2="6"/><line x1="9" y1="18" x2="9" y2="22"/><line x1="15" y1="18" x2="15" y2="22"/><line x1="2" y1="9" x2="6" y2="9"/><line x1="2" y1="15" x2="6" y2="15"/><line x1="18" y1="9" x2="22" y2="9"/><line x1="18" y1="15" x2="22" y2="15"/></svg>
+                  </div>
+                </div>
+                <div class="vital-info">
+                  <span class="vital-label">CPU</span>
+                  <strong id="v-cpu">0%</strong>
+                  <small class="vital-sub">Load</small>
+                </div>
+              </div>
+
+              <div class="vital-ring-card">
+                <div class="ring-box">
+                  <svg class="ring-svg" viewBox="0 0 52 52">
+                    <circle class="ring-bg" cx="26" cy="26" r="20" />
+                    <circle class="ring-fg" id="ring-gpu" cx="26" cy="26" r="20" />
+                  </svg>
+                  <div class="ring-center-icon">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="9" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/></svg>
+                  </div>
+                </div>
+                <div class="vital-info">
+                  <span class="vital-label">GPU</span>
+                  <strong id="v-gpu">--</strong>
+                  <small class="vital-sub">Graphics</small>
+                </div>
+              </div>
+
+              <div class="vital-ring-card">
+                <div class="ring-box">
+                  <svg class="ring-svg" viewBox="0 0 52 52">
+                    <circle class="ring-bg" cx="26" cy="26" r="20" />
+                    <circle class="ring-fg" id="ring-ram" cx="26" cy="26" r="20" />
+                  </svg>
+                  <div class="ring-center-icon">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><line x1="7" y1="17" x2="7" y2="20"/><line x1="12" y1="17" x2="12" y2="20"/><line x1="17" y1="17" x2="17" y2="20"/><line x1="7" y1="10" x2="7" y2="14"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="17" y1="10" x2="17" y2="14"/></svg>
+                  </div>
+                </div>
+                <div class="vital-info">
+                  <span class="vital-label">RAM</span>
+                  <strong id="v-ram">0%</strong>
+                  <small class="vital-sub" id="v-ram-sub">Memory</small>
+                </div>
+              </div>
+
+              <div class="vital-ring-card">
+                <div class="ring-box">
+                  <svg class="ring-svg" viewBox="0 0 52 52">
+                    <circle class="ring-bg" cx="26" cy="26" r="20" />
+                    <circle class="ring-fg" id="ring-temp" cx="26" cy="26" r="20" />
+                  </svg>
+                  <div class="ring-center-icon">
+                    <svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2 2 0 00-4 0v11.26a4 4 0 104 0z"/></svg>
+                  </div>
+                </div>
+                <div class="vital-info">
+                  <span class="vital-label">TEMP</span>
+                  <strong id="v-temp">--</strong>
+                  <small class="vital-sub" id="v-temp-status">Thermal</small>
+                </div>
+              </div>
+
+              <div class="vital-ring-card">
+                <div class="ring-box">
+                  <svg class="ring-svg" viewBox="0 0 52 52">
+                    <circle class="ring-bg" cx="26" cy="26" r="20" />
+                    <circle class="ring-fg" id="ring-ping" cx="26" cy="26" r="20" />
+                  </svg>
+                  <div class="ring-center-icon">
+                    <svg viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+                  </div>
+                </div>
+                <div class="vital-info">
+                  <span class="vital-label">PING</span>
+                  <strong id="v-ping">--</strong>
+                  <small class="vital-sub" id="v-net-speed">Network</small>
+                </div>
+              </div>
+
+              <div class="vital-ring-card">
+                <div class="ring-box">
+                  <svg class="ring-svg" viewBox="0 0 52 52">
+                    <circle class="ring-bg" cx="26" cy="26" r="20" />
+                    <circle class="ring-fg" id="ring-disk" cx="26" cy="26" r="20" />
+                  </svg>
+                  <div class="ring-center-icon">
+                    <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                  </div>
+                </div>
+                <div class="vital-info">
+                  <span class="vital-label" id="v-disk-label">DISK</span>
+                  <strong id="v-disk">--</strong>
+                  <small class="vital-sub" id="v-bat-sub">Storage</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ear ear-right" id="ear-right">
+      <div class="ear-glass"></div>
+      <svg class="ear-svg" viewBox="0 0 22 22" preserveAspectRatio="none">
+        <path class="ear-stroke" d="M22,0.75 C9.85,0.75 -0.75,9.85 -0.75,22" fill="none" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+  <script src="../../assets/vendor/lottie.min.js"></script>
+  <script src="animations.js"></script>
+  <script src="notch.js"></script>
+</body>
+</html>

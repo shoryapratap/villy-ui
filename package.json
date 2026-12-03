@@ -1,0 +1,51 @@
+{
+  "name": "villy-ui",
+  "version": "1.0.0",
+  "description": "Windows UI Enhancer with customizable Notch, Transparent Day/Time Widget, and Wallpaper Manager.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/launch.js",
+    "test": "node tests/run-tests.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.villyui.desktop",
+    "productName": "Villy UI",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "src/services/psWorker.ps1"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "src/assets/icon.ico",
+      "uninstallerIcon": "src/assets/icon.ico"
+    }
+  },
+  "keywords": [
+    "windows",
+    "ui",
+    "notch",
+    "taskbar",
+    "widget",
+    "wallpaper",
+    "electron"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "lottie-web": "^5.13.0"
+  }
+}

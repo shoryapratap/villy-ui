@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file:; img-src 'self' file: data:; script-src 'self';" />
+  <title>Lumina Live Wallpaper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+    }
+    #wp-video {
+      position: fixed;
+      inset: -2px;
+      width: calc(100vw + 4px);
+      height: calc(100vh + 4px);
+      display: block;
+      object-fit: cover;
+      background: #000000;
+    }
+  </style>
+</head>
+<body>
+  <video id="wp-video" loop playsinline preload="auto"></video>
+  <script src="wallpaper.js"></script>
+</body>
+</html>

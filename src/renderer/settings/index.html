@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file:; img-src 'self' file: data:; script-src 'self';" />
+  <title>Villy UI — Control Center</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Custom Titlebar -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <img class="brand-logo" src="../../assets/icon.png" alt="Villy UI" />
+        <div class="brand-text">
+          <span class="brand-name">Villy UI</span>
+          <span class="brand-sub">Windows Desktop Enhancer</span>
+        </div>
+      </div>
+
+      <div class="titlebar-quick-pills">
+        <button class="quick-pill" data-quick-toggle="notch" title="Toggle Notch">
+          <span class="dot"></span> Notch
+        </button>
+        <button class="quick-pill" data-quick-toggle="widget" title="Toggle Day/Time Widget">
+          <span class="dot"></span> Widget
+        </button>
+        <button class="btn-primary btn-apply-changes" id="btn-apply-changes" disabled>Apply Changes</button>
+      </div>
+
+      <div class="titlebar-controls">
+        <button class="win-btn" id="btn-min" title="Minimize">
+          <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/></svg>
+        </button>
+        <button class="win-btn" id="btn-max" title="Maximize">
+          <svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="win-btn win-close" id="btn-close" title="Minimize to Tray">
+          <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="notch">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><rect x="7" y="4" width="10" height="4" rx="2" fill="currentColor"/></svg>
+            </span>
+            <span class="nav-meta">
+              <strong>Notch</strong>
+              <small>Pill &amp; Attached Island</small>
+            </span>
+          </button>
+
+          <button class="nav-item" data-tab="widget">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            </span>
+            <span class="nav-meta">
+              <strong>Widget</strong>
+              <small>Transparent Day &amp; Time</small>
+            </span>
+          </button>
+
+          <button class="nav-item" data-tab="wallpaper">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-2-2-5 5"/></svg>
+            </span>
+            <span class="nav-meta">
+              <strong>Wallpaper</strong>
+              <small>Upload &amp; Apply</small>
+            </span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="control-row mb-8">
+            <input type="text" id="startup-userName" class="num-input" placeholder="Your name (for Villy)" style="width:100%;" />
+          </div>
+          <label class="toggle-chip mb-10" style="width:100%;justify-content:flex-start;">
+            <input type="checkbox" id="startup-launchAtLogin" /> Start on Windows Boot
+          </label>
+          <div class="display-badge" id="display-badge">Screen: detecting...</div>
+          <div class="footer-actions">
+            <button class="btn-ghost" id="btn-reset-tab">Reset Tab</button>
+            <button class="btn-danger-ghost" id="btn-quit">Quit App</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <main class="content">
+        <!-- NOTCH TAB -->
+        <section class="tab-panel active" id="tab-notch">
+          <div class="panel-header">
+            <div>
+              <h1>Dynamic Notch</h1>
+              <p>Customize a floating pill or edge-attached notch with live stats, clock &amp; media controls.</p>
+            </div>
+            <label class="switch-lg">
+              <input type="checkbox" id="notch-enabled" />
+              <span class="slider-track"></span>
+              <span class="switch-label">Enabled</span>
+            </label>
+          </div>
+
+          <div class="preview-stage">
+            <div class="preview-screen" id="notch-preview-screen">
+              <div class="preview-label">Live Shape &amp; Transparency Preview</div>
+              <div class="preview-notch" id="notch-preview-el">
+                <span class="pn-slot pn-left" id="pn-left"></span>
+                <span class="pn-slot pn-right" id="pn-right"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Design -->
+            <div class="card">
+              <h3>Design Style</h3>
+              <div class="design-cards">
+                <label class="design-card">
+                  <input type="radio" name="notch-design" value="pill" />
+                  <div class="dc-box">
+                    <div class="dc-art dc-art-notch-pill"><span></span></div>
+                    <strong>Pill</strong>
+                    <small>Floating rounded capsule</small>
+                  </div>
+                </label>
+                <label class="design-card">
+                  <input type="radio" name="notch-design" value="attached" />
+                  <div class="dc-box">
+                    <div class="dc-art dc-art-notch-attached"><span></span></div>
+                    <strong>Attached</strong>
+                    <small>Fused to screen edge</small>
+                  </div>
+                </label>
+              </div>
+
+              <div class="control-row mt-16">
+                <label>Color Wheel, HSV &amp; Transparency</label>
+                <div id="notch-hsva-picker"></div>
+              </div>
+
+              <div class="control-row">
+                <div class="label-split">
+                  <label>Border Glow</label>
+                  <span class="val-pill" id="notch-border-val">14%</span>
+                </div>
+                <input type="range" id="notch-borderOpacity" min="0" max="80" step="1" />
+              </div>
+            </div>
+
+            <!-- Size & Position -->
+            <div class="card">
+              <h3>Size &amp; Position on Screen</h3>
+              <div class="control-row">
+                <div class="label-split">
+                  <label>Width</label>
+                  <span class="val-pill" id="notch-width-val">220 px</span>
+                </div>
+                <input type="range" id="notch-width" min="140" max="250" step="2" />
+              </div>
+
+              <div class="control-row">
+                <div class="label-split">
+                  <label>Height</label>
+                  <span class="val-pill" id="notch-height-val">36 px</span>
+                </div>
+                <input type="range" id="notch-height" min="26" max="70" step="1" />
+              </div>
+
+              <div class="control-row">
+                <label>Position Preset</label>
+                <div class="pos-grid" data-pos-group="notch">
+                  <button type="button" data-pos="top-left">Top Left</button>
+                  <button type="button" data-pos="top-center">Top Center</button>
+                  <button type="button" data-pos="top-right">Top Right</button>
+                  <button type="button" data-pos="bottom-left">Bottom Left</button>
+                  <button type="button" data-pos="bottom-center">Bottom Center</button>
+                  <button type="button" data-pos="bottom-right">Bottom Right</button>
+                </div>
+              </div>
+
+              <div class="grid-2-tight mt-10">
+                <div class="control-row">
+                  <div class="label-split">
+                    <label id="notch-ox-label">X Offset</label>
+                    <span class="val-pill" id="notch-offsetX-val">0 px</span>
+                  </div>
+                  <input type="range" id="notch-offsetX" min="-600" max="600" step="2" />
+                </div>
+                <div class="control-row">
+                  <div class="label-split">
+                    <label id="notch-oy-label">Edge Gap</label>
+                    <span class="val-pill" id="notch-offsetY-val">10 px</span>
+                  </div>
+                  <input type="range" id="notch-offsetY" min="0" max="300" step="1" />
+                </div>
+              </div>
+
+              <div class="grid-2-tight">
+                <div class="control-row">
+                  <label>Custom X (px)</label>
+                  <input type="number" id="notch-customX" class="num-input" />
+                </div>
+                <div class="control-row">
+                  <label>Custom Y (px)</label>
+                  <input type="number" id="notch-customY" class="num-input" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-16">
+            <h3>Notch Display (Closed Bar)</h3>
+            <div class="display-slots-grid">
+              <div class="control-row">
+                <label>Left Section</label>
+                <select id="notch-display-left">
+                  <option value="villy">Villy (AI Face)</option>
+                  <option value="time">Time</option>
+                  <option value="date">Date</option>
+                  <option value="cpu">CPU %</option>
+                  <option value="battery">Battery %</option>
+                  <option value="none">None</option>
+                </select>
+              </div>
+              <div class="control-row">
+                <label>Right Section</label>
+                <select id="notch-display-right">
+                  <option value="time">Time</option>
+                  <option value="date">Date</option>
+                  <option value="cpu">CPU %</option>
+                  <option value="battery">Battery %</option>
+                  <option value="villy">Villy (AI Face)</option>
+                  <option value="none">None</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-16">
+            <h3>Behaviors</h3>
+            <div class="behavior-row">
+              <div class="behavior-meta">
+                <strong>Expand Trigger</strong>
+                <small>Switch between Hover to expand and Click to expand.</small>
+              </div>
+              <button
+                type="button"
+                class="mode-toggle-btn"
+                id="btn-notch-expand-mode"
+                data-mode="hover"
+                aria-pressed="false"
+                title="Toggle Expand on Hover / Click to Expand"
+              >
+                <span class="mtb-opt active" data-opt="hover">Hover to Expand</span>
+                <span class="mtb-opt" data-opt="click">Click to Expand</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card mt-16">
+            <h3>Plugins</h3>
+            <div class="plugins-grid">
+              <div class="plugin-card">
+                <div class="plugin-head">
+                  <div>
+                    <strong>Music</strong>
+                    <small>Rotating album disc &amp; moving musical bars when media plays</small>
+                  </div>
+                  <label class="switch-sm">
+                    <input type="checkbox" id="notch-plugin-music" />
+                    <span class="slider-track"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="plugin-card">
+                <div class="plugin-head">
+                  <div>
+                    <strong>System Controls</strong>
+                    <small>Wi-Fi, Bluetooth, Brightness &amp; Volume controls</small>
+                  </div>
+                  <label class="switch-sm">
+                    <input type="checkbox" id="notch-plugin-system" />
+                    <span class="slider-track"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="plugin-card">
+                <div class="plugin-head">
+                  <div>
+                    <strong>Vitals</strong>
+                    <small>Live CPU, GPU, RAM, Temperature &amp; Ping monitor</small>
+                  </div>
+                  <label class="switch-sm">
+                    <input type="checkbox" id="notch-plugin-vitals" />
+                    <span class="slider-track"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="plugin-card plugin-card-wide">
+                <div class="plugin-head">
+                  <div>
+                    <strong>AI Assistant (Gemini)</strong>
+                    <small>Save your Gemini API key &amp; chat by expanding the notch</small>
+                  </div>
+                  <label class="switch-sm">
+                    <input type="checkbox" id="notch-plugin-ai" />
+                    <span class="slider-track"></span>
+                  </label>
+                </div>
+
+                <div class="ai-key-row">
+                  <input type="password" id="notch-ai-key" class="text-input" placeholder="Paste Gemini API Key (AIza...)" autocomplete="off" />
+                  <button type="button" class="btn-secondary" id="btn-toggle-ai-key">Show</button>
+                  <select id="notch-ai-model">
+                    <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+                    <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+                    <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option>
+                    <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                    <option value="gemini-flash-latest">gemini-flash-latest</option>
+                  </select>
+                  <button type="button" class="btn-primary" id="btn-save-ai-key">Save Key</button>
+                </div>
+                <div class="ai-key-status" id="ai-key-status"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WIDGET TAB -->
+        <section class="tab-panel" id="tab-widget">
+          <div class="panel-header">
+            <div>
+              <h1>Day &amp; Time Widget</h1>
+              <p>Transparent desktop clock &amp; day widget styled after your reference screenshot.</p>
+            </div>
+            <label class="switch-lg">
+              <input type="checkbox" id="widget-enabled" />
+              <span class="slider-track"></span>
+              <span class="switch-label">Enabled</span>
+            </label>
+          </div>
+
+          <div class="widget-preview-banner">
+            <div class="wp-rain-overlay"></div>
+            <div class="wp-content" id="widget-preview-box">
+              <div class="wp-time" id="wp-time">5:59 ア巾</div>
+              <div class="wp-day" id="wp-day">巾 ロ ウ ワ ム ソ</div>
+              <div class="wp-date" id="wp-date">30 November 2026</div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-16">
+            <div class="card">
+              <h3>Typography &amp; Style</h3>
+              <div class="design-cards">
+                <label class="design-card">
+                  <input type="radio" name="widget-style" value="kana" />
+                  <div class="dc-box">
+                    <strong class="kana-sample">巾ロウワムソ</strong>
+                    <small>Kana Aesthetic (Screenshot)</small>
+                  </div>
+                </label>
+                <label class="design-card">
+                  <input type="radio" name="widget-style" value="clean" />
+                  <div class="dc-box">
+                    <strong class="clean-sample">MONDAY</strong>
+                    <small>Clean Modern Sans</small>
+                  </div>
+                </label>
+              </div>
+
+              <div class="control-row mt-16">
+                <label>Text Color Wheel, HSV &amp; Transparency</label>
+                <div id="widget-hsva-picker"></div>
+              </div>
+
+              <div class="control-row">
+                <div class="label-split">
+                  <label>Drop Shadow Intensity</label>
+                  <span class="val-pill" id="widget-shadow-val">45%</span>
+                </div>
+                <input type="range" id="widget-shadowOpacity" min="0" max="100" step="1" />
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Scale, Position &amp; Desktop Mode</h3>
+              <div class="control-row">
+                <div class="label-split">
+                  <label>Widget Scale</label>
+                  <span class="val-pill" id="widget-scale-val">1.00x</span>
+                </div>
+                <input type="range" id="widget-scale" min="50" max="200" step="5" />
+              </div>
+
+              <div class="control-row">
+                <div class="label-split">
+                  <label>Day Letter Spacing</label>
+                  <span class="val-pill" id="widget-letterSpacing-val">14 px</span>
+                </div>
+                <input type="range" id="widget-letterSpacing" min="2" max="36" step="1" />
+              </div>
+
+              <div class="grid-2-tight mt-10">
+                <div class="control-row">
+                  <label>Position X (px)</label>
+                  <input type="number" id="widget-x" class="num-input" placeholder="Centered" />
+                </div>
+                <div class="control-row">
+                  <label>Position Y (px)</label>
+                  <input type="number" id="widget-y" class="num-input" />
+                </div>
+              </div>
+
+              <div class="toggle-grid mt-14">
+                <label class="toggle-chip"><input type="checkbox" id="widget-use24Hour" /> 24-Hour Clock</label>
+                <label class="toggle-chip"><input type="checkbox" id="widget-unlockDrag" /> Drag on Desktop</label>
+                <label class="toggle-chip"><input type="checkbox" id="widget-alwaysOnTop" /> Always on Top</label>
+                <label class="toggle-chip"><input type="checkbox" id="widget-clickThrough" /> Click-Through Mode</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WALLPAPER TAB -->
+        <section class="tab-panel" id="tab-wallpaper">
+          <div class="panel-header">
+            <div>
+              <h1>Wallpaper Manager</h1>
+              <p>Upload any image or video — apply images to Windows desktop or run live video wallpapers with sound control.</p>
+            </div>
+            <button class="btn-primary" id="btn-upload-wallpaper">+ Upload Image / Video</button>
+          </div>
+
+          <div class="card wallpaper-top-card">
+            <div class="dropzone" id="wallpaper-dropzone">
+              <div class="dz-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              </div>
+              <div>
+                <strong>Drag &amp; drop any image or video here</strong>
+                <p>Supports PNG, JPG, JPEG, WEBP, BMP &amp; MP4, WEBM, MKV, MOV — or click to browse files</p>
+              </div>
+            </div>
+
+            <div class="wallpaper-controls-bar">
+              <div class="fit-group">
+                <label>Fit Mode:</label>
+                <select id="wallpaper-fitMode">
+                  <option value="fill">Fill (Recommended)</option>
+                  <option value="fit">Fit</option>
+                  <option value="stretch">Stretch</option>
+                  <option value="center">Center</option>
+                  <option value="tile">Tile</option>
+                  <option value="span">Span</option>
+                </select>
+              </div>
+
+              <div class="wp-live-controls">
+                <button type="button" class="btn-sound-toggle sound-on" id="btn-wp-sound" title="Enable or disable live wallpaper video sound">
+                  Live Sound: On
+                </button>
+                <button type="button" class="btn-danger-ghost" id="btn-wp-stop-live" disabled>
+                  Stop Live Video
+                </button>
+              </div>
+
+              <div class="current-wp-info" id="current-wp-info">
+                Active desktop wallpaper: checking...
+              </div>
+            </div>
+          </div>
+
+          <div class="wallpaper-status" id="wallpaper-status"></div>
+
+          <h3 class="section-subtitle mt-16">Your Uploaded Wallpapers</h3>
+          <div class="wallpaper-grid" id="wallpaper-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../shared/kanaFont.js"></script>
+  <script src="../shared/hsvColorPicker.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
